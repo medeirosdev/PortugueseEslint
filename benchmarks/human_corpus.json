@@ -1,0 +1,405 @@
+{
+ "source": "SciELO Brazil, 2017-2018",
+ "papers": [
+  {
+   "id": "S2175-33692018000100172",
+   "url": "https://www.scielo.br/j/urbe/a/JpS4YnJnwMnjrWyQGtFLPBG/",
+   "split": "tune"
+  },
+  {
+   "id": "S0101-31572018000300584",
+   "url": "https://www.scielo.br/j/rep/a/gFYVpmYTKXgtgtc7wwyB5dr/",
+   "split": "test"
+  },
+  {
+   "id": "S0102-311X2018000905001",
+   "url": "https://www.scielo.br/j/csp/a/6sc53Qr8nzFdzMFShcH8yBN/",
+   "split": "tune"
+  },
+  {
+   "id": "S1677-54492018000200128",
+   "url": "https://www.scielo.br/j/jvb/a/xDW7x6wTcDWrpxcssRZBPDN/",
+   "split": "test"
+  },
+  {
+   "id": "S0102-09352018000200391",
+   "url": "https://www.scielo.br/j/abmvz/a/5X9jRRbCCSYSRtBvgTWcrxN/",
+   "split": "tune"
+  },
+  {
+   "id": "S1679-39512018000700552",
+   "url": "https://www.scielo.br/j/cebape/a/7bCXs3HvWNzXrRGq8Gzbzkb/",
+   "split": "test"
+  },
+  {
+   "id": "S0100-736X2018000701453",
+   "url": "https://www.scielo.br/j/pvb/a/9gt4nTRHcpZr6Pfk3vWwYDJ/",
+   "split": "tune"
+  },
+  {
+   "id": "S1809-29502018000300330",
+   "url": "https://www.scielo.br/j/fp/a/XsgssHFrVW9PMpMwsGqPPbh/",
+   "split": "test"
+  },
+  {
+   "id": "S0102-69922018000200337",
+   "url": "https://www.scielo.br/j/se/a/yt9FRggpkrCzNdfLpvGNj8s/",
+   "split": "tune"
+  },
+  {
+   "id": "S0100-736X2018000100195",
+   "url": "https://www.scielo.br/j/pvb/a/SL9sR3sqczH9Vp7wZWkmWzm/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-18132018000200993",
+   "url": "https://www.scielo.br/j/tla/a/vbMGYDzCwYLh66qrVXdDHBM/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-06182018000100129",
+   "url": "https://www.scielo.br/j/ecos/a/X6bNKwWQjB3HD8HMFTZcWTR/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-507X2017000400453",
+   "url": "https://www.scielo.br/j/rbti/a/9GK8qFV5Tg9SmTLLQ4LMVXq/",
+   "split": "tune"
+  },
+  {
+   "id": "S1517-70762018000100444",
+   "url": "https://www.scielo.br/j/rmat/a/z8qQ9d5ptG5pvbDF3m9ZhDt/",
+   "split": "test"
+  },
+  {
+   "id": "S2179-89662018000201122",
+   "url": "https://www.scielo.br/j/rdp/a/nbVZw85sNqrzZ9bF4xhSYzJ/",
+   "split": "tune"
+  },
+  {
+   "id": "S1517-97022018000100421",
+   "url": "https://www.scielo.br/j/ep/a/WvMgjvMTtRRFzxpFqvtMx7p/",
+   "split": "test"
+  },
+  {
+   "id": "S1414-49802017000100037",
+   "url": "https://www.scielo.br/j/rk/a/3SK4VgQY5qwDML9BGpDwytc/",
+   "split": "tune"
+  },
+  {
+   "id": "S0102-69922018000200349",
+   "url": "https://www.scielo.br/j/se/a/gVgsn4mTWsyRGxKW7bNVgwG/",
+   "split": "test"
+  },
+  {
+   "id": "S1808-24322017000300749",
+   "url": "https://www.scielo.br/j/rdgv/a/n3r57PsY3DzgCRJZDVKXS5s/",
+   "split": "tune"
+  },
+  {
+   "id": "S0020-38742018000200104",
+   "url": "https://www.scielo.br/j/rieb/a/y3xQcWJTm9kKhSZZpZzf9Mc/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-73312018000100405",
+   "url": "https://www.scielo.br/j/physis/a/HycPcQFZLQtCWBjrWDZYtjg/",
+   "split": "tune"
+  },
+  {
+   "id": "S1413-99362017000300075",
+   "url": "https://www.scielo.br/j/pci/a/Srp97XX3Hyb4MfjxRH9gDgd/",
+   "split": "test"
+  },
+  {
+   "id": "S2317-17822018000100311",
+   "url": "https://www.scielo.br/j/codas/a/stWTFVmtxCHBhPYxm75X34L/",
+   "split": "tune"
+  },
+  {
+   "id": "S0103-18132017000300935",
+   "url": "https://www.scielo.br/j/tla/a/K3VCPWM9kJ9s9zqG7RfbHYD/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-507X2018000200144",
+   "url": "https://www.scielo.br/j/rbti/a/T5kYXNbk9ymCK9PHKZccWNw/",
+   "split": "tune"
+  },
+  {
+   "id": "S0102-01882018000200097",
+   "url": "https://www.scielo.br/j/rbh/a/hwRrkRQXPDs9JbD9YYX3Cts/",
+   "split": "test"
+  },
+  {
+   "id": "S0102-09352018000401249",
+   "url": "https://www.scielo.br/j/abmvz/a/Hx5CQMmXzK7jkYYpjRWNwCH/",
+   "split": "tune"
+  },
+  {
+   "id": "S0102-30982018000300155",
+   "url": "https://www.scielo.br/j/rbepop/a/7ZKMY3dq6p3GsCzXBQHrQ3G/",
+   "split": "test"
+  },
+  {
+   "id": "S1414-98932018000400159",
+   "url": "https://www.scielo.br/j/pcp/a/BL56fJZtt5trzJmShQJhnGS/",
+   "split": "tune"
+  },
+  {
+   "id": "S1809-68912018000100218",
+   "url": "https://www.scielo.br/j/cab/a/CfZYfBV3DvwQ7S8WmmZNnfB/",
+   "split": "test"
+  },
+  {
+   "id": "S0034-75902018000200163",
+   "url": "https://www.scielo.br/j/rae/a/kmtCrXqPhGp3N4yB4ngmR6K/",
+   "split": "tune"
+  },
+  {
+   "id": "S1414-32832017000400799",
+   "url": "https://www.scielo.br/j/icse/a/SbtgpZjgB95WkpfcVnN8RNS/",
+   "split": "test"
+  },
+  {
+   "id": "S1414-98932018000300437",
+   "url": "https://www.scielo.br/j/pcp/a/KMFB5CgqM3CwZ5dHPmH6bTL/",
+   "split": "tune"
+  },
+  {
+   "id": "S0103-49792018000100099",
+   "url": "https://www.scielo.br/j/ccrh/a/PZDh4d5nBjHVGhcXttpvF5G/",
+   "split": "test"
+  },
+  {
+   "id": "S0034-83092017000100318",
+   "url": "https://www.scielo.br/j/rh/a/WvKcHgKTvPFmGTFhqwcYYBw/",
+   "split": "tune"
+  },
+  {
+   "id": "S1809-58442018000200037",
+   "url": "https://www.scielo.br/j/interc/a/BCXv59VLpLDGPXB8smDYwLr/",
+   "split": "test"
+  },
+  {
+   "id": "S0100-40422018000600634",
+   "url": "https://www.scielo.br/j/qn/a/zjpqMW3dvQhTNzQp5VYMJFN/",
+   "split": "tune"
+  },
+  {
+   "id": "S0101-47142018000100601",
+   "url": "https://www.scielo.br/j/anaismp/a/HdsQrGtrthZSB744TR7HkfN/",
+   "split": "test"
+  },
+  {
+   "id": "S0101-90742017000100512",
+   "url": "https://www.scielo.br/j/his/a/wMS35KtkTj6YtxJwb7DP6fB/",
+   "split": "tune"
+  },
+  {
+   "id": "S1413-41522018000100055",
+   "url": "https://www.scielo.br/j/esa/a/9DxjB46TRhYbSfCj9cGWXkG/",
+   "split": "test"
+  },
+  {
+   "id": "S1413-24782018000100250",
+   "url": "https://www.scielo.br/j/rbedu/a/NzNSCGRLHjfLDByrL3F7mKt/",
+   "split": "tune"
+  },
+  {
+   "id": "S1809-29502018000300323",
+   "url": "https://www.scielo.br/j/fp/a/57pfT9Qrs4N3GrZP6Sz7WWr/",
+   "split": "test"
+  },
+  {
+   "id": "S2175-78602018000100041",
+   "url": "https://www.scielo.br/j/rod/a/4mxQwBHpYhffdkXyyf3nnCg/",
+   "split": "tune"
+  },
+  {
+   "id": "S0102-01882018000200121",
+   "url": "https://www.scielo.br/j/rbh/a/QqZZbQ7rn5NSVsZ4WRLzrwq/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-73312017000400867",
+   "url": "https://www.scielo.br/j/physis/a/jnmqLBY6MFffwzd7BfVtRjr/",
+   "split": "tune"
+  },
+  {
+   "id": "S2238-38752018000100193",
+   "url": "https://www.scielo.br/j/sant/a/gd7PjNwNdhTSskYXnLxN9Mm/",
+   "split": "test"
+  },
+  {
+   "id": "S0102-37722017000100803",
+   "url": "https://www.scielo.br/j/ptp/a/3FyHVVPd6HLzWYYKqKySHSG/",
+   "split": "tune"
+  },
+  {
+   "id": "S0103-11042018000500018",
+   "url": "https://www.scielo.br/j/sdeb/a/Kr7jdgRFHmdqnMcP3GG8JTB/",
+   "split": "test"
+  },
+  {
+   "id": "S0034-83092017000100327",
+   "url": "https://www.scielo.br/j/rh/a/8f5QmTcMzxbgPYfgH5rmxMv/",
+   "split": "tune"
+  },
+  {
+   "id": "S1413-81232018000300935",
+   "url": "https://www.scielo.br/j/csc/a/sp5MYmLmGZKwrssLXWrNNTS/",
+   "split": "test"
+  },
+  {
+   "id": "S0034-737X2018000200127",
+   "url": "https://www.scielo.br/j/rceres/a/zwv86dbtdCHT3PSqDDjVVyD/",
+   "split": "tune"
+  },
+  {
+   "id": "S2179-89662018000200697",
+   "url": "https://www.scielo.br/j/rdp/a/svqnDSH9Xs8TN35jCMtKjrv/",
+   "split": "test"
+  },
+  {
+   "id": "S0104-07072018000300332",
+   "url": "https://www.scielo.br/j/tce/a/JZy8H7z6JsSn9kDcRcSmKNH/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-12902018000200506",
+   "url": "https://www.scielo.br/j/sausoc/a/XVKqD3PjhQPNLwLdqMwKWsm/",
+   "split": "test"
+  },
+  {
+   "id": "S0034-75902018000200130",
+   "url": "https://www.scielo.br/j/rae/a/QxhGB7JQRf6BdQRVjD7rDvk/",
+   "split": "tune"
+  },
+  {
+   "id": "S2176-45732018000200117",
+   "url": "https://www.scielo.br/j/bak/a/3DyPzqX9D3yxwrQsWwy3GzD/",
+   "split": "test"
+  },
+  {
+   "id": "S0104-026X2018000300210",
+   "url": "https://www.scielo.br/j/ref/a/r8GpqLQg3CfJsNFJzgVTWdx/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-93132018000100009",
+   "url": "https://www.scielo.br/j/mana/a/B6PkBXNhcqHQdxcGJQX668R/",
+   "split": "test"
+  },
+  {
+   "id": "S0101-31732017000400155",
+   "url": "https://www.scielo.br/j/trans/a/kZBPW3RwZfKRbxqFyzqHrjc/",
+   "split": "tune"
+  },
+  {
+   "id": "S2237-96222018000100313",
+   "url": "https://www.scielo.br/j/ress/a/Kg5Z4B89Nxw8kQxCvDXmGFz/",
+   "split": "test"
+  },
+  {
+   "id": "S2236-89062018000200159",
+   "url": "https://www.scielo.br/j/hoehnea/a/Zzfcy4JZD8bCfRR3Z7STByd/",
+   "split": "tune"
+  },
+  {
+   "id": "S0103-63512017000300641",
+   "url": "https://www.scielo.br/j/neco/a/Hj8ctV7ZHKrXYfm9yPxRvWL/",
+   "split": "test"
+  },
+  {
+   "id": "S0101-47142018000100501",
+   "url": "https://www.scielo.br/j/anaismp/a/sWs67SnkHsXQPYMgdnFKygh/",
+   "split": "tune"
+  },
+  {
+   "id": "S1517-97022018000100418",
+   "url": "https://www.scielo.br/j/ep/a/dt3StpkKQBjSzYMphDrSJRP/",
+   "split": "test"
+  },
+  {
+   "id": "S2175-78602018000100157",
+   "url": "https://www.scielo.br/j/rod/a/PLGQjLxDYFC4QJgVP5DZfsf/",
+   "split": "tune"
+  },
+  {
+   "id": "S0102-69092018000100513",
+   "url": "https://www.scielo.br/j/rbcsoc/a/FNZSx3mXh7TmcczJzY4TNnz/",
+   "split": "test"
+  },
+  {
+   "id": "S0100-40422018000700833",
+   "url": "https://www.scielo.br/j/qn/a/bpJFJYD93sN4yRk3CSQQDkd/",
+   "split": "tune"
+  },
+  {
+   "id": "S2236-34592018000300146",
+   "url": "https://www.scielo.br/j/heduc/a/cvxTf7Jw5YGKMyJLH99rDPB/",
+   "split": "test"
+  },
+  {
+   "id": "S1517-70762018000400440",
+   "url": "https://www.scielo.br/j/rmat/a/KFV6hMfNBCrzTy4CrwypBsw/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-44782018000300039",
+   "url": "https://www.scielo.br/j/rsocp/a/Pc8gBTmTpqR5thSqksjVN7D/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-11042018000200430",
+   "url": "https://www.scielo.br/j/sdeb/a/hBwRDkPzXtvtZ7TCtGXWJKg/",
+   "split": "tune"
+  },
+  {
+   "id": "S0366-69132018000400577",
+   "url": "https://www.scielo.br/j/ce/a/qWFdBKSV5n8sFsndRPGZ3gJ/",
+   "split": "test"
+  },
+  {
+   "id": "S1679-39512018000400748",
+   "url": "https://www.scielo.br/j/cebape/a/Rn8YJ85XRXXYdFZHwZPMGHC/",
+   "split": "tune"
+  },
+  {
+   "id": "S1413-41522018000200243",
+   "url": "https://www.scielo.br/j/esa/a/hBmNggPhBPBkZc4Jcfnbc8g/",
+   "split": "test"
+  },
+  {
+   "id": "S0104-59702018000100127",
+   "url": "https://www.scielo.br/j/hcsm/a/Rnd4H9LjdgRR9WqxbDWFM5q/",
+   "split": "tune"
+  },
+  {
+   "id": "S1414-462X2018000300233",
+   "url": "https://www.scielo.br/j/cadsc/a/qPBQ9s76Rtg9nyRRhv34dQt/",
+   "split": "test"
+  },
+  {
+   "id": "S0103-636X2017000301032",
+   "url": "https://www.scielo.br/j/bolema/a/wPgdCLb4yv7YdfWCmkCXtsv/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-530X2018000100148",
+   "url": "https://www.scielo.br/j/gp/a/QhJpX7x33fJkxjT8wzn73Xc/",
+   "split": "test"
+  },
+  {
+   "id": "S0104-07072018000300334",
+   "url": "https://www.scielo.br/j/tce/a/fPrpD3SGbnMqnNWfbZDF4Ft/",
+   "split": "tune"
+  },
+  {
+   "id": "S0104-44782018000200007",
+   "url": "https://www.scielo.br/j/rsocp/a/DGw9yy8dvLDfG3CxYyQQ8hF/",
+   "split": "test"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+- id: portugueseeslint
+  name: PortugueseEslint
+  description: Verifica o português acadêmico em arquivos LaTeX e Markdown.
+  entry: portugueseeslint check
+  language: python
+  types_or: [tex, markdown]
+
+- id: portugueseeslint-fix
+  name: PortugueseEslint (correção)
+  description: Aplica correções seguras e verifica o português acadêmico em LaTeX e Markdown.
+  entry: portugueseeslint check --fix
+  language: python
+  types_or: [tex, markdown]

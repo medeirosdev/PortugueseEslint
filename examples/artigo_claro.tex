@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+
+\title{Tamanho de lote guiado pela latência em cargas irregulares}
+\author{Autor de exemplo}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lotes de tamanho fixo obrigam o servidor a escolher entre vazão alta e latência baixa. Quando as requisições chegam em rajadas, o lote fixo espera demais ou enche as filas. Este trabalho apresenta um escalonador que ajusta o lote durante a execução, com base no tempo medido em cada rodada. Em três traços de tráfego, ele reduziu a latência p99 em 31\% e manteve a vazão a 4\% do melhor valor possível. O uso de memória ficou estável, pois o cache descarta itens antigos. O método não precisa prever a carga e gasta menos de 0,2 ms por lote.
+\end{abstract}
+
+\section{Introdução}
+Servidores de inferência juntam requisições em lotes para manter a GPU ocupada. Isso funciona bem quando a chegada é constante. Em rajadas, porém, o lote fixo gera picos de latência \cite{silva2023}. Se o servidor espera o lote encher, atrasa quem chegou primeiro. Se usa lotes grandes, enche as filas.
+
+Escalonadores anteriores dependem de previsão de tráfego ou de medidas feitas antes da execução \cite{lima2022}. As duas opções falham quando o cliente muda de comportamento sem aviso. Um escalonador prático deve reagir à latência que mede agora.
+
+Nossa resposta é um controle simples por realimentação. Ele encolhe o lote assim que a latência passa da meta e o aumenta aos poucos nos períodos calmos. Também limitamos as novas tentativas e apagamos do cache os itens antigos.
+
+\section{Metodologia}
+O controle fica na classe \texttt{AdaptiveBatchScheduler}. Ao fim de cada lote, \texttt{update\_batch\_size()} compara a latência com a meta de 25 ms. Se passou da meta, o lote cai pela metade, até o mínimo de 4 requisições. Se ficou abaixo de 70\% da meta, o lote cresce 4 requisições, até 64.
+
+\begin{equation}
+b_{t+1} = \max\left(b_{\min}, \lfloor b_t / 2 \rfloor\right)
+\end{equation}
+
+Muitas tentativas ao mesmo tempo ainda podem derrubar um nó em recuperação. Por isso, cada processo espera o tempo dado por \texttt{compute\_backoff\_delay()}, que dobra de 10 ms até 400 ms. A função \texttt{prune\_stale\_entries()} apaga do cache os itens vencidos.
+
+Comparamos o método com um lote fixo de 16 requisições e com uma regra baseada no tamanho da fila \cite{prado2021}. Cada teste mediu a latência mediana, a latência p99 e a vazão em um único servidor.
+
+\section{Resultados}
+No traço com rajadas, \texttt{AdaptiveBatchScheduler} baixou a latência p99 de 94 ms para 65 ms. A mediana subiu só 1,8 ms em relação ao lote fixo.
+
+Com carga estável, o controle chegou a lotes de 28 a 32 requisições em cinco segundos. A vazão ficou em 96\% da melhor configuração ajustada à mão. O cache nunca passou de 180 MB.
+
+\section{Conclusão}
+Reagir à latência medida dispensa a previsão de tráfego e protege os casos mais lentos. Cortar o lote pela metade e aumentá-lo aos poucos basta para absorver as rajadas. Restam dois limites: o protótipo supõe requisições de tamanho parecido e roda em um só nó. O próximo passo é testar textos de tamanho variado e vários servidores.
+\end{document}
