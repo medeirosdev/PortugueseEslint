@@ -24,7 +24,7 @@ Ele é a versão em português do [EnglishEslint](https://github.com/medeirosdev
 
 | Exemplo | Resultado | Padrões de IA / Clareza |
 | --- | :---: | :---: |
-| [`artigo_com_cara_de_ia.tex`](examples/artigo_com_cara_de_ia.tex) | **Reprovado** | **0 / 45** |
+| [`artigo_com_cara_de_ia.tex`](examples/artigo_com_cara_de_ia.tex) | **Reprovado** | **0 / 48** |
 | [`artigo_claro.tex`](examples/artigo_claro.tex) | **Aprovado** | **98 / 100** |
 
 ## O que ele faz
@@ -99,8 +99,8 @@ portugueseeslint check artigo.tex --format agent
 O `init` cria `.portugueseeslint.yml`, `CLAUDE.md`, `AGENTS.md` e as skills. Com `--claude-hook`, cada `.tex` editado pelo Claude é verificado na hora. Na saída `agent` e no JSON, os nomes dos campos ficam em inglês:
 
 ```text
-RESULT: FAIL | FILE: examples/artigo_com_cara_de_ia.tex | AI_PATTERNS: 0/100 (min 90) | CLARITY: 45/100 (min 80) | PROFILE: academic-clear
-METRICS: words=314 sentences=22 avg_len=14.3 rhythm_std=8.1 flesch=26.6 errors=19 warnings=29 info=3
+RESULT: FAIL | FILE: examples/artigo_com_cara_de_ia.tex | AI_PATTERNS: 0/100 (min 90) | CLARITY: 48/100 (min 80) | PROFILE: academic-clear
+METRICS: words=314 sentences=22 avg_len=14.3 rhythm_std=8.1 flesch=26.6 errors=19 warnings=28 info=2
 ISSUES:
 - examples/artigo_com_cara_de_ia.tex:12 [ERROR] [AI001] (Resumo) Clichê de IA: "mergulha na" | FIX: Sugestão: examinar ou analisar
 - examples/artigo_com_cara_de_ia.tex:12 [WARNING] [AI004] (Resumo) Verbo escondido em substantivo: "Foi realizada a avaliação das" | FIX: Sugestão: avaliar, com sujeito claro

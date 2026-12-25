@@ -58,3 +58,21 @@ ignore_terms:
     assert cfg.is_rule_enabled("AI001") is False
     assert cfg.custom_banlist["sinergia quântica"] == "apagar"
     assert "mitigar" in cfg.ignore_terms
+
+
+def test_readme_shows_the_current_results_of_the_examples(monkeypatch):
+    import re
+
+    from portugueseeslint.formatters import format_agent
+
+    monkeypatch.chdir(ROOT)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in ("artigo_com_cara_de_ia.tex", "artigo_claro.tex"):
+        report = lint_file(f"examples/{name}", config=get_profile("academic-clear"))
+        row = re.search(rf"\[`{re.escape(name)}`\].*\*\*(\d+) / (\d+)\*\*", readme)
+        assert row, f"{name} is missing from the README table"
+        assert (int(row[1]), int(row[2])) == (report.ai_score, report.clarity_score)
+    output = format_agent([lint_file("examples/artigo_com_cara_de_ia.tex", config=get_profile("academic-clear"))])
+    for line in output.splitlines():
+        if line.startswith(("RESULT:", "METRICS:")):
+            assert line in readme, f"README is out of date: {line}"
