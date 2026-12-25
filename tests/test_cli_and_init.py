@@ -77,3 +77,16 @@ def test_cli_init_scaffolds_claude_and_antigravity_files(tmp_path: Path, capsys)
     assert rc2 == 0
     claude_text = (tmp_path / "CLAUDE.md").read_text(encoding="utf-8")
     assert claude_text.count("<!-- PORTUGUESEESLINT:START -->") == 1
+
+
+def test_check_survives_a_console_that_cannot_show_every_character(tmp_path: Path, monkeypatch):
+    import io
+    import sys
+
+    paper = tmp_path / "a.md"
+    paper.write_text("Este método é um divisor de águas 🚀 para todos.\n", encoding="utf-8")
+    buffer = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(buffer, encoding="cp1252"))
+    assert main(["check", str(paper)]) == 1
+    sys.stdout.flush()
+    assert "divisor de águas".encode("cp1252") in buffer.getvalue()

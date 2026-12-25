@@ -372,7 +372,15 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _tolerate_narrow_console() -> None:
+    """Print "?" for characters the console cannot show, such as an emoji on a Windows cp1252 pipe."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _tolerate_narrow_console()
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
