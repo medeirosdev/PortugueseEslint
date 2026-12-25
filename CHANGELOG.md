@@ -1,5 +1,12 @@
 # Changelog
 
+## Não publicado
+
+- `--fix` troca o gerundismo pelo infinitivo (*vamos estar enviando* → *vamos enviar*).
+- `--fix` aplica a remoção de enchimento mesmo quando a palavra seguinte também é corrigida (*Vale ressaltar que realizamos a análise dos dados* → *Analisamos os dados*).
+- A saída não quebra mais em consoles que não mostram todos os caracteres, como o Windows com a saída redirecionada.
+- Os testes passam no Windows.
+
 ## 0.1.0
 
 Primeira versão, criada a partir do EnglishEslint 0.3.0.

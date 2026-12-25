@@ -78,6 +78,7 @@ portugueseeslint check artigo.tex --fix           # aplica e verifica de novo
 | Vale ressaltar que a latência subiu. | A latência subiu. |
 | Falhou devido ao fato de que a fila encheu. | Falhou porque a fila encheu. |
 | Realizamos a análise dos dados. | Analisamos os dados. |
+| Vamos estar enviando os dados. | Vamos enviar os dados. |
 
 Trechos entre aspas nunca são alterados.
 

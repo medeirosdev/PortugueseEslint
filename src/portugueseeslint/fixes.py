@@ -30,6 +30,10 @@ _INFINITIVE_RE = re.compile(r" [^\W\d_]+[aei]r\b")
 _NOMINAL_RE = re.compile(
     r"(?:realiz|efetu)(ar|ando|a|am|amos|ou|aram|ará|arão) (?:a |uma |o |um )?(\w+) d([oa]s?)"
 )
+# "vamos estar analisando" -> "vamos analisar": o gerúndio vira infinitivo trocando só a terminação
+_GERUND_RE = re.compile(
+    r"((?:vou|vai|vamos|vão|irá|irão|iremos|poderá|poderão|deverá|deverão) )estar (\w+[aei])ndo"
+)
 _REGULAR_STEMS = {
     "análise": "analis", "avaliação": "avali", "comparação": "compar", "coleta": "colet", "validação": "valid",
     "identificação": "identific", "implementação": "implement", "verificação": "verific", "seleção": "selecion",
@@ -52,6 +56,8 @@ def _replacement(key: str, rest: str) -> str | None:
             return _to_second_conjugation(text) if text.startswith("esclarec") else text
     if _PURPOSE_RE.fullmatch(key) and _INFINITIVE_RE.match(rest):
         return "para"
+    if m := _GERUND_RE.fullmatch(key):
+        return f"{m.group(1)}{m.group(2)}r"
     if (m := _NOMINAL_RE.fullmatch(key)) and m.group(2) in _REGULAR_STEMS:
         return f"{_REGULAR_STEMS[m.group(2)]}{m.group(1)} {m.group(3)}"
     return None

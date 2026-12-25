@@ -125,7 +125,7 @@ WEAK_HEDGES: list[Term] = [
     ("no âmbito de", r"no bojo d[aeo]s?|no seio d[aeo]s?", "em"),
     ("diante do exposto", r"(?:diante|em face|à luz|a partir) d(?:o|e tudo que foi) (?:exposto|supracitado|acima)", "portanto, ou repita a premissa"),
     ("vir a ser", r"(?:vem|vêm|pode vir|podem vir) a ser", "é, será ou seria"),
-    ("gerundismo", r"(?:vou|vai|vamos|vão|irá|irão|iremos|poderá|poderão|deverá|deverão) estar \w+(?:ando|endo|indo)", "use o verbo direto: 'vamos analisar'"),
+    ("gerundismo", r"(?:vou|vai|vamos|vão|irá|irão|iremos|poderá|poderão|deverá|deverão) estar \w+(?:ando|endo|indo)", "use o infinitivo: 'vamos analisar', não 'vamos estar analisando'"),
 ]
 
 # Substantivo que esconde um verbo -> verbo
