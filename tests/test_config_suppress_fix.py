@@ -165,6 +165,8 @@ def _fix(tmp_path: Path, text: str, name: str = "a.tex") -> str:
         ("Devido ao fato de o cache falhar, paramos.", "Devido ao fato de o cache falhar, paramos."),
         ("Vale ressaltar que a latência subiu.", "A latência subiu."),
         ("É importante destacar que a latência subiu.", "A latência subiu."),
+        ("Vale ressaltar que realizamos a análise dos dados.", "Analisamos os dados."),
+        ("Cabe destacar que pra testar basta rodar.", "Para testar basta rodar."),
         ("Vale ressaltar que $x$ subiu.", "Vale ressaltar que $x$ subiu."),
         ("O teste, com o intuito de avaliar o cache, parou.", "O teste, para avaliar o cache, parou."),
         ("Agiu com o intuito de fraude.", "Agiu com o intuito de fraude."),

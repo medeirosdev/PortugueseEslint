@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 from portugueseeslint.config import LintConfig, get_profile
-from portugueseeslint.models import CodeInventory, Document, Fix, Issue, LintReport, SectionStats, Severity
+from portugueseeslint.models import CodeInventory, Document, Issue, LintReport, SectionStats, Severity
 from portugueseeslint.parsers import extract_code_inventory, parse_document, parse_file
 from portugueseeslint.parsers.common import flesch_ease, sentence_length_stats
 from portugueseeslint.rules import ALL_RULES
@@ -152,7 +153,7 @@ def _map_to_file(issue: Issue, doc: Document, lines: LineIndex) -> None:
     if issue.fix is not None:
         start_idx, start = locate(issue.fix.start)
         end_idx, end = locate(issue.fix.end - 1)
-        issue.fix = Fix(start, end + 1, issue.fix.replacement) if start_idx == end_idx else None
+        issue.fix = replace(issue.fix, start=start, end=end + 1) if start_idx == end_idx else None
     issue.path = source.path
     issue.line = file_line
 

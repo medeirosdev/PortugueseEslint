@@ -42,6 +42,9 @@ class Fix:
     start: int
     end: int
     replacement: str
+    # Uppercase the first letter that follows the fix, once every fix is applied. Removing an opening
+    # phrase uses this, so that another fix may still change the word that becomes the first one.
+    capitalize_next: bool = False
 
 
 @dataclass

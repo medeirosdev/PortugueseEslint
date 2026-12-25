@@ -87,7 +87,7 @@ def suggest_fix(sentence: Sentence, start: int, end: int, source: str) -> Fix | 
         gap = source[src_end:next_offset]
         if gap.strip() or source[next_offset] != sentence.text[follow]:
             return None
-        return Fix(src_start, next_offset + 1, source[next_offset].upper())
+        return Fix(src_start, next_offset, "", capitalize_next=True)
 
     replacement = _replacement(key, sentence.text[end:])
     if replacement is None:
@@ -104,6 +104,9 @@ def _apply(text: str, fixes: list[Fix]) -> tuple[str, int]:
         if fix.end > limit:
             continue  # overlaps a fix that was already applied
         text = text[: fix.start] + fix.replacement + text[fix.end :]
+        if fix.capitalize_next:
+            at = fix.start + len(fix.replacement)
+            text = text[:at] + text[at : at + 1].upper() + text[at + 1 :]
         limit = fix.start
         applied += 1
     return text, applied
