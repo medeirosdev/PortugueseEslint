@@ -31,7 +31,7 @@ def test_score_does_not_depend_on_length():
 
 def test_each_score_has_its_own_minimum(tmp_path: Path, capsys):
     paper = tmp_path / "a.md"
-    paper.write_text("Destarte, o cache serve com o intuito de vencer.\n")
+    paper.write_text("Destarte, o cache serve com o intuito de vencer.\n", encoding="utf-8")
     assert main(["check", str(paper), "--min-clarity-score", "100"]) == 1
     assert main(["check", str(paper), "--min-ai-score", "100"]) == 0
     assert main(["check", str(paper), "--min-score", "100"]) == 1
@@ -43,7 +43,7 @@ def test_each_score_has_its_own_minimum(tmp_path: Path, capsys):
 
 def test_min_score_in_the_config_sets_both(tmp_path: Path):
     path = tmp_path / ".portugueseeslint.yml"
-    path.write_text("min_score: 70\nmin_ai_score: 95\n")
+    path.write_text("min_score: 70\nmin_ai_score: 95\n", encoding="utf-8")
     cfg = load_config(path)
     assert (cfg.min_ai_score, cfg.min_clarity_score) == (95, 70)
 
@@ -127,12 +127,12 @@ def test_uncited_floats():
 
 
 def _bib_issues(directory: Path, body: str) -> list[str]:
-    (directory / "main.tex").write_text(_document(body))
+    (directory / "main.tex").write_text(_document(body), encoding="utf-8")
     return [i.match for i in lint_file(directory / "main.tex").issues if i.rule_id == "LX007"]
 
 
 def test_missing_bibliography_entries(tmp_path: Path):
-    (tmp_path / "refs.bib").write_text("@string{x = {y}}\n@article{Smith2020,\n title={A}}\n@book{ lee2021 , ids={old1, old2}}\n")
+    (tmp_path / "refs.bib").write_text("@string{x = {y}}\n@article{Smith2020,\n title={A}}\n@book{ lee2021 , ids={old1, old2}}\n", encoding="utf-8")
     body = "Text \\cite{smith2020, ghost2023}. \\citep[p.~3]{lee2021,old2} \\nocite{*}\n\\bibliography{refs}"
     assert _bib_issues(tmp_path, body) == ["ghost2023"]
 
@@ -142,7 +142,7 @@ def test_missing_bib_file_warns_or_falls_back_to_bbl(tmp_path: Path):
     assert _bib_issues(tmp_path, body) == []
     assert any("refs.bib" in w for w in lint_file(tmp_path / "main.tex").warnings)
     label = r"[{A et~al.(2013{\natexlab{a}})A, {\v{C}} and" + "\n B}]"
-    (tmp_path / "main.bbl").write_text("\\begin{thebibliography}{1}\n\\bibitem" + label + "{a}\nText.\n\\end{thebibliography}")
+    (tmp_path / "main.bbl").write_text("\\begin{thebibliography}{1}\n\\bibitem" + label + "{a}\nText.\n\\end{thebibliography}", encoding="utf-8")
     assert _bib_issues(tmp_path, body) == ["ghost"]
 
 
@@ -175,7 +175,7 @@ def test_undefined_acronyms(text, expected):
 
 def test_html_report_marks_issues_and_escapes_text(tmp_path: Path, capsys):
     paper, out = tmp_path / "a.txt", tmp_path / "sub" / "r.html"
-    paper.write_text("É um divisor de águas <script>alert(1)</script> & caches.\n\nDestarte, acaba.\n")
+    paper.write_text("É um divisor de águas <script>alert(1)</script> & caches.\n\nDestarte, acaba.\n", encoding="utf-8")
     assert main(["check", str(paper), "--format", "html", "-o", str(out)]) == 1
     page = out.read_text(encoding="utf-8")
     assert "<mark class='ai'>um divisor de águas</mark>" in page

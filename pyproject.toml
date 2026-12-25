@@ -62,6 +62,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+# Fails when a test relies on the locale encoding. CI turns the warning on with PYTHONWARNDEFAULTENCODING.
+filterwarnings = ["error::EncodingWarning"]
 
 [tool.ruff]
 line-length = 120

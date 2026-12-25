@@ -36,8 +36,8 @@ def test_invalid_config_is_rejected(tmp_path: Path, text, message):
 
 
 def test_config_errors_exit_cleanly(tmp_path: Path, capsys):
-    (tmp_path / ".portugueseeslint.yml").write_text("profile: nope\n")
-    (tmp_path / "a.md").write_text("Text.\n")
+    (tmp_path / ".portugueseeslint.yml").write_text("profile: nope\n", encoding="utf-8")
+    (tmp_path / "a.md").write_text("Text.\n", encoding="utf-8")
     assert main(["check", str(tmp_path / "a.md")]) == 2
     assert "perfil desconhecido 'nope'" in capsys.readouterr().err
 
@@ -53,8 +53,8 @@ def test_yaml_quotes_and_comments(tmp_path: Path):
 
 
 def test_config_inside_the_checked_directory_applies(tmp_path: Path, capsys):
-    (tmp_path / ".portugueseeslint.yml").write_text("rules:\n  AI001: off\n")
-    (tmp_path / "a.md").write_text("É um divisor de águas.\n")
+    (tmp_path / ".portugueseeslint.yml").write_text("rules:\n  AI001: off\n", encoding="utf-8")
+    (tmp_path / "a.md").write_text("É um divisor de águas.\n", encoding="utf-8")
     assert main(["check", str(tmp_path)]) == 0
 
 
@@ -93,8 +93,8 @@ def test_unknown_rule_in_suppression_warns():
 
 
 def test_suppression_in_a_chapter_does_not_leak(tmp_path: Path, capsys):
-    (tmp_path / "a.tex").write_text("% portugueseeslint-disable\nÉ um divisor de águas.\n")
-    (tmp_path / "main.tex").write_text("\\input{a}\nÉ um divisor de águas.\n")
+    (tmp_path / "a.tex").write_text("% portugueseeslint-disable\nÉ um divisor de águas.\n", encoding="utf-8")
+    (tmp_path / "main.tex").write_text("\\input{a}\nÉ um divisor de águas.\n", encoding="utf-8")
     assert main(["check", str(tmp_path / "main.tex"), "--format", "agent"]) == 1
     out = capsys.readouterr().out
     assert "main.tex:2 [ERROR] [AI001]" in out
@@ -107,10 +107,10 @@ def test_suppression_in_a_chapter_does_not_leak(tmp_path: Path, capsys):
 
 def test_baseline_hides_known_issues_only(tmp_path: Path, capsys):
     paper, baseline = tmp_path / "a.md", tmp_path / "base.json"
-    paper.write_text("É um divisor de águas.\n")
+    paper.write_text("É um divisor de águas.\n", encoding="utf-8")
     assert main(["check", str(paper), "--write-baseline", str(baseline)]) == 0
     assert main(["check", str(paper), "--baseline", str(baseline)]) == 0
-    paper.write_text("Novo texto aqui.\n\nÉ um divisor de águas.\n\nÉ um divisor de águas.\n")
+    paper.write_text("Novo texto aqui.\n\nÉ um divisor de águas.\n\nÉ um divisor de águas.\n", encoding="utf-8")
     capsys.readouterr()
     assert main(["check", str(paper), "--baseline", str(baseline), "--format", "agent"]) == 1
     out = capsys.readouterr().out
@@ -119,8 +119,8 @@ def test_baseline_hides_known_issues_only(tmp_path: Path, capsys):
 
 
 def test_bad_baseline_is_an_error(tmp_path: Path, capsys):
-    (tmp_path / "a.md").write_text("Texto aqui.\n")
-    (tmp_path / "b.json").write_text("[]")
+    (tmp_path / "a.md").write_text("Texto aqui.\n", encoding="utf-8")
+    (tmp_path / "b.json").write_text("[]", encoding="utf-8")
     assert main(["check", str(tmp_path / "a.md"), "--baseline", str(tmp_path / "b.json")]) == 2
     assert main(["check", str(tmp_path / "a.md"), "--baseline", str(tmp_path / "gone.json")]) == 2
 
@@ -131,13 +131,13 @@ def test_diff_reports_changed_lines_only(tmp_path: Path, capsys):
         subprocess.run(["git", "-C", str(tmp_path), *identity, *args], check=True, capture_output=True)
 
     paper = tmp_path / "a.md"
-    paper.write_text("É um divisor de águas.\n\nTexto simples.\n")
+    paper.write_text("É um divisor de águas.\n\nTexto simples.\n", encoding="utf-8")
     git("init")
     git("add", ".")
     git("commit", "-m", "x")
     assert main(["check", str(paper), "--diff", "HEAD"]) == 0
-    paper.write_text("É um divisor de águas.\n\nÉ outro divisor de águas.\n")
-    (tmp_path / "new.md").write_text("É um divisor de águas.\n")
+    paper.write_text("É um divisor de águas.\n\nÉ outro divisor de águas.\n", encoding="utf-8")
+    (tmp_path / "new.md").write_text("É um divisor de águas.\n", encoding="utf-8")
     capsys.readouterr()
     assert main(["check", str(tmp_path), "--diff", "HEAD", "--format", "agent"]) == 1
     out = capsys.readouterr().out
@@ -191,12 +191,12 @@ def test_fix_reaches_input_files_and_keeps_file_format(tmp_path: Path):
     child.write_bytes("No café:\r\npra testar.\r\n".encode("cp1252"))
     _fix(tmp_path, "Início. \\input{a} Isso pra testar.\n", "main.tex")
     assert child.read_bytes() == "No café:\r\npara testar.\r\n".encode("cp1252")
-    assert (tmp_path / "main.tex").read_text() == "Início. \\input{a} Isso para testar.\n"
+    assert (tmp_path / "main.tex").read_text(encoding="utf-8") == "Início. \\input{a} Isso para testar.\n"
 
 
 def test_fix_dry_run_leaves_files_alone(tmp_path: Path, capsys):
     path = tmp_path / "a.md"
-    path.write_text("Isso pra testar.\n")
+    path.write_text("Isso pra testar.\n", encoding="utf-8")
     assert main(["check", str(path), "--fix-dry-run"]) == 0
     assert "+Isso para testar." in capsys.readouterr().out
-    assert path.read_text() == "Isso pra testar.\n"
+    assert path.read_text(encoding="utf-8") == "Isso pra testar.\n"

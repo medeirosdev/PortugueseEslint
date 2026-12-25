@@ -145,18 +145,18 @@ def test_directory_scan_reports_included_files_once(thesis: Path, capsys):
 def test_directory_names_above_the_target_are_not_ignored(tmp_path: Path, capsys):
     paper = tmp_path / "build" / "paper"
     (paper / "node_modules").mkdir(parents=True)
-    (paper / "a.md").write_text("Testamos o cache.\n")
-    (paper / "node_modules" / "b.md").write_text("É um divisor de águas.\n")
+    (paper / "a.md").write_text("Testamos o cache.\n", encoding="utf-8")
+    (paper / "node_modules" / "b.md").write_text("É um divisor de águas.\n", encoding="utf-8")
     assert main(["check", str(paper)]) == 0
     assert "b.md" not in capsys.readouterr().out
 
 
 def test_empty_documents_do_not_pass(tmp_path: Path, capsys):
     empty = tmp_path / "a.tex"
-    empty.write_text("% nothing\n")
+    empty.write_text("% nothing\n", encoding="utf-8")
     assert main(["check", str(empty)]) == 1
     assert "nenhum texto em português" in capsys.readouterr().out
-    (tmp_path / "b.tex").write_text("Testamos o cache.\n")
+    (tmp_path / "b.tex").write_text("Testamos o cache.\n", encoding="utf-8")
     assert main(["check", str(tmp_path)]) == 0
 
 
@@ -168,7 +168,7 @@ def test_legacy_encoding_is_read(tmp_path: Path):
 
 def test_github_format_escapes_and_explains_low_scores(tmp_path: Path, capsys):
     path = tmp_path / "a,b.md"
-    path.write_text("Destarte, 5% falham.\n")
+    path.write_text("Destarte, 5% falham.\n", encoding="utf-8")
     assert main(["check", str(path), "--format", "github", "--min-score", "100"]) == 1
     out = capsys.readouterr().out
     assert "a%2Cb.md,line=1,col=1::" in out
@@ -182,9 +182,9 @@ def test_init_refuses_to_overwrite_broken_settings(tmp_path: Path, capsys):
     settings = tmp_path / ".claude" / "settings.json"
     settings.parent.mkdir()
     broken = '{"permissions": {"allow": ["Bash(ls)"]},}'
-    settings.write_text(broken)
+    settings.write_text(broken, encoding="utf-8")
     assert main(["init", "--dir", str(tmp_path), "--claude-hook"]) == 2
-    assert settings.read_text() == broken
+    assert settings.read_text(encoding="utf-8") == broken
     assert not (tmp_path / "CLAUDE.md").exists()
     assert "JSON é inválido" in capsys.readouterr().err
 
@@ -200,9 +200,9 @@ def test_init_keeps_settings_and_upgrades_the_old_hook(tmp_path: Path, capsys):
                 "hooks": {"PostToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": old}]}]},
             }
         )
-    )
+    , encoding="utf-8")
     assert main(["init", "--dir", str(tmp_path), "--claude-hook"]) == 0
-    data = json.loads(settings.read_text())
+    data = json.loads(settings.read_text(encoding="utf-8"))
     assert data["permissions"] == {"allow": ["Bash(ls)"]}
     assert [h["command"] for e in data["hooks"]["PostToolUse"] for h in e["hooks"]] == [CLAUDE_HOOK_COMMAND]
 
@@ -215,9 +215,9 @@ def test_hook_sends_failures_to_stderr_with_exit_code_2(tmp_path: Path, capsys, 
         return main(["hook"])
 
     bad, good, other = tmp_path / "bad.tex", tmp_path / "good.tex", tmp_path / "x.py"
-    bad.write_text("É um divisor de águas.\n")
-    good.write_text("Testamos o cache.\n")
-    other.write_text("divisor de águas")
+    bad.write_text("É um divisor de águas.\n", encoding="utf-8")
+    good.write_text("Testamos o cache.\n", encoding="utf-8")
+    other.write_text("divisor de águas", encoding="utf-8")
     assert run(bad) == 2
     captured = capsys.readouterr()
     assert "RESULT: FAIL" in captured.err
